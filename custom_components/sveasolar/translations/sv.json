@@ -1,0 +1,352 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anslut till Svea Solar",
+        "description": "Ange dina inloggningsuppgifter för Svea Solar.",
+        "data": {
+          "username": "E-post",
+          "password": "Lösenord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentisera Svea Solar igen",
+        "description": "Dina inloggningsuppgifter för Svea Solar är inte längre giltiga. Logga in igen.",
+        "data": {
+          "username": "E-post",
+          "password": "Lösenord"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurera om Svea Solar",
+        "description": "Uppdatera dina inloggningsuppgifter för Svea Solar.",
+        "data": {
+          "username": "E-post",
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ogiltig e-postadress eller lösenord.",
+      "cannot_connect": "Kunde inte ansluta till Svea Solar. Försök igen senare.",
+      "unknown": "Ett oväntat fel inträffade."
+    },
+    "abort": {
+      "already_configured": "Detta Svea Solar-konto är redan konfigurerat.",
+      "unique_id_mismatch": "Kontot matchar inte den befintliga konfigurationen.",
+      "reauth_successful": "Återautentiseringen lyckades.",
+      "reconfigure_successful": "Omkonfigurationen lyckades."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power_from_solar": {
+        "name": "Effekt från sol"
+      },
+      "power_from_battery": {
+        "name": "Effekt från batteri"
+      },
+      "power_from_grid": {
+        "name": "Effekt från elnät"
+      },
+      "power_to_home": {
+        "name": "Effekt till hem"
+      },
+      "power_to_battery": {
+        "name": "Effekt till batteri"
+      },
+      "power_to_grid": {
+        "name": "Effekt till elnät"
+      },
+      "power_to_ev": {
+        "name": "Effekt till elbil"
+      },
+      "power_flow_status": {
+        "name": "Effektflödesstatus",
+        "state": {
+          "optimised": "Optimerad",
+          "green_grid": "Grönt elnät",
+          "self_sufficient": "Självförsörjande",
+          "grid_assisted": "Nätstödd",
+          "unknown": "Okänd"
+        }
+      },
+      "outside_temperature": {
+        "name": "Utomhustemperatur"
+      },
+      "spot_price": {
+        "name": "Spotpris"
+      },
+      "spot_price_status": {
+        "name": "Spotprisstatus",
+        "state": {
+          "unknown": "Okänd",
+          "high": "Högt",
+          "moderate": "Måttligt",
+          "low": "Lågt"
+        }
+      },
+      "peak_fee": {
+        "name": "Effektavgift"
+      },
+      "peak_fee_average": {
+        "name": "Genomsnittlig effekttopp"
+      },
+      "economy_savings_year": {
+        "name": "Besparingar i år"
+      },
+      "economy_savings_week": {
+        "name": "Besparingar denna vecka"
+      },
+      "economy_earnings_year": {
+        "name": "Intäkter i år"
+      },
+      "economy_earnings_week": {
+        "name": "Intäkter denna vecka"
+      },
+      "economy_total_year": {
+        "name": "Total nytta i år"
+      },
+      "economy_total_week": {
+        "name": "Total nytta denna vecka"
+      },
+      "solar_production_today": {
+        "name": "Solproduktion idag"
+      },
+      "grid_area": {
+        "name": "Elområde",
+        "state": {
+          "se1": "SE1",
+          "se2": "SE2",
+          "se3": "SE3",
+          "se4": "SE4",
+          "unknown": "Okänd"
+        }
+      },
+      "latest_invoice_cost": {
+        "name": "Senaste fakturabelopp"
+      },
+      "installed_peak_power": {
+        "name": "Installerad toppeffekt"
+      },
+      "battery_soc": {
+        "name": "Laddningsnivå"
+      },
+      "battery_reserve": {
+        "name": "Reserv"
+      },
+      "battery_status": {
+        "name": "Status",
+        "state": {
+          "onboarding": "Kommer igång",
+          "optimizing": "Optimerar",
+          "balancing": "Balanserar",
+          "alert": "Varning",
+          "fully_charged": "Fulladdat",
+          "peak_shaving": "Effekttoppskapning",
+          "standby": "Standby",
+          "charging": "Laddar",
+          "discharging": "Laddar ur",
+          "offline": "Offline",
+          "testing": "Testar",
+          "idle": "Viloläge",
+          "unknown": "Okänd"
+        }
+      },
+      "battery_charged_today": {
+        "name": "Laddat idag"
+      },
+      "battery_discharged_today": {
+        "name": "Urladdat idag"
+      },
+      "battery_forecast_action": {
+        "name": "Prognosåtgärd"
+      },
+      "ev_charging_status": {
+        "name": "Laddningsstatus",
+        "state": {
+          "unknown": "Okänd",
+          "no_connection": "Ingen anslutning",
+          "not_plugged_in": "Ej inkopplad",
+          "fully_charged": "Fulladdad",
+          "creating_plan": "Skapar plan",
+          "charging": "Laddar",
+          "smart_charging": "Smartladdning",
+          "protective_charging": "Skyddsladdning",
+          "adapting_to_plan": "Anpassar till plan",
+          "stopping_charge": "Stoppar laddning",
+          "starting_charge": "Startar laddning",
+          "scheduled": "Schemalagd",
+          "charging_paused": "Laddning pausad",
+          "awaiting_spot_prices": "Väntar på spotpriser",
+          "no_power": "Ingen effekt",
+          "fault": "Fel"
+        }
+      },
+      "ev_battery_level": {
+        "name": "Batterinivå"
+      },
+      "ev_charge_limit": {
+        "name": "Laddgräns"
+      },
+      "ev_range": {
+        "name": "Räckvidd"
+      },
+      "ev_total_energy": {
+        "name": "Total energi"
+      },
+      "ev_total_charging_time": {
+        "name": "Total laddningstid"
+      },
+      "ev_total_savings": {
+        "name": "Totala besparingar"
+      },
+      "ev_smart_charging_status": {
+        "name": "Smartladdningsstatus",
+        "state": {
+          "unknown": "Okänd",
+          "active": "Aktiv",
+          "inactive": "Inaktiv",
+          "overridden": "Åsidosatt"
+        }
+      },
+      "ev_smart_charging_warning": {
+        "name": "Smartladdningsvarning",
+        "state": {
+          "unknown": "Okänd",
+          "smart_charging_not_supported": "Smartladdning stöds inte",
+          "smart_charging_not_enabled": "Smartladdning är inte aktiverad",
+          "not_at_a_smart_charging_location": "Inte på en plats för smartladdning"
+        }
+      },
+      "ev_reliability_level": {
+        "name": "Tillförlitlighetsnivå",
+        "state": {
+          "poor": "Låg",
+          "reduced": "Reducerad",
+          "good": "Bra",
+          "unknown": "Okänd"
+        }
+      },
+      "ev_session_estimated_energy": {
+        "name": "Beräknad energi för session"
+      },
+      "ev_session_estimated_finish": {
+        "name": "Beräknad sluttid för session"
+      },
+      "ev_charger_status": {
+        "name": "Status",
+        "state": {
+          "unplugged": "Urkopplad",
+          "idle": "Viloläge",
+          "charging": "Laddar",
+          "fault": "Fel",
+          "unknown": "Okänd"
+        }
+      },
+      "ev_charger_charge_rate": {
+        "name": "Laddeffekt"
+      },
+      "ev_charger_charge_rate_limit": {
+        "name": "Effektgräns"
+      },
+      "heat_pump_status": {
+        "name": "Status",
+        "state": {
+          "connected": "Ansluten",
+          "optimizing": "Optimerar",
+          "offline": "Offline",
+          "unknown": "Okänd"
+        }
+      },
+      "heat_pump_inside_temperature": {
+        "name": "Inomhustemperatur"
+      },
+      "heat_pump_outside_temperature": {
+        "name": "Utomhustemperatur"
+      },
+      "heat_pump_humidity": {
+        "name": "Luftfuktighet"
+      }
+    },
+    "binary_sensor": {
+      "battery_fault": {
+        "name": "Fel"
+      },
+      "battery_peak_shaving": {
+        "name": "Effekttoppskapning"
+      },
+      "battery_energy_optimization": {
+        "name": "Energioptimering"
+      },
+      "battery_grid_services": {
+        "name": "Nättjänster"
+      },
+      "ev_smart_charging_active": {
+        "name": "Smartladdning aktiv"
+      },
+      "ev_connected": {
+        "name": "Ansluten"
+      },
+      "ev_connected_charger": {
+        "name": "Ansluten till laddare"
+      },
+      "ev_intervention_required": {
+        "name": "Åtgärd krävs"
+      },
+      "ev_charger_plugged_in": {
+        "name": "Inkopplad"
+      },
+      "ev_charger_charging": {
+        "name": "Laddar"
+      },
+      "ev_charger_reachable": {
+        "name": "Nåbar"
+      },
+      "ev_charger_intervention_required": {
+        "name": "Åtgärd krävs"
+      },
+      "heat_pump_connected": {
+        "name": "Ansluten"
+      }
+    },
+    "select": {
+      "battery_mode": {
+        "name": "Läge",
+        "state": {
+          "smart_mode": "Smartläge",
+          "self_consumption": "Egenförbrukning"
+        }
+      }
+    },
+    "switch": {
+      "ev_charging": {
+        "name": "Laddning"
+      },
+      "ev_smart_charging": {
+        "name": "Smartladdning"
+      },
+      "heat_pump_spot_price_control": {
+        "name": "Spotprisstyrning"
+      }
+    },
+    "number": {
+      "ev_protective_charge_limit": {
+        "name": "Skyddande laddgräns"
+      },
+      "heat_pump_spot_price_factor": {
+        "name": "Spotprisfaktor"
+      }
+    },
+    "time": {
+      "ev_smart_charging_deadline": {
+        "name": "Sluttid för smartladdning"
+      }
+    },
+    "climate": {
+      "heat_pump_climate": {
+        "name": "Termostat"
+      }
+    }
+  }
+}

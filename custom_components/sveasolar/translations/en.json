@@ -1,0 +1,352 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Svea Solar",
+        "description": "Enter your Svea Solar account credentials.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Svea Solar",
+        "description": "Your Svea Solar credentials are no longer valid. Please sign in again.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Svea Solar",
+        "description": "Update your Svea Solar account credentials.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password.",
+      "cannot_connect": "Unable to connect to Svea Solar. Please try again later.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This Svea Solar account is already configured.",
+      "unique_id_mismatch": "The account does not match the existing configuration.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power_from_solar": {
+        "name": "Power from solar"
+      },
+      "power_from_battery": {
+        "name": "Power from battery"
+      },
+      "power_from_grid": {
+        "name": "Power from grid"
+      },
+      "power_to_home": {
+        "name": "Power to home"
+      },
+      "power_to_battery": {
+        "name": "Power to battery"
+      },
+      "power_to_grid": {
+        "name": "Power to grid"
+      },
+      "power_to_ev": {
+        "name": "Power to EV"
+      },
+      "power_flow_status": {
+        "name": "Power flow status",
+        "state": {
+          "optimised": "Optimised",
+          "green_grid": "Green grid",
+          "self_sufficient": "Self-sufficient",
+          "grid_assisted": "Grid-assisted",
+          "unknown": "Unknown"
+        }
+      },
+      "outside_temperature": {
+        "name": "Outside temperature"
+      },
+      "spot_price": {
+        "name": "Spot price"
+      },
+      "spot_price_status": {
+        "name": "Spot price status",
+        "state": {
+          "unknown": "Unknown",
+          "high": "High",
+          "moderate": "Moderate",
+          "low": "Low"
+        }
+      },
+      "peak_fee": {
+        "name": "Peak fee"
+      },
+      "peak_fee_average": {
+        "name": "Peak fee average"
+      },
+      "economy_savings_year": {
+        "name": "Savings this year"
+      },
+      "economy_savings_week": {
+        "name": "Savings this week"
+      },
+      "economy_earnings_year": {
+        "name": "Earnings this year"
+      },
+      "economy_earnings_week": {
+        "name": "Earnings this week"
+      },
+      "economy_total_year": {
+        "name": "Total benefit this year"
+      },
+      "economy_total_week": {
+        "name": "Total benefit this week"
+      },
+      "solar_production_today": {
+        "name": "Solar production today"
+      },
+      "grid_area": {
+        "name": "Grid area",
+        "state": {
+          "se1": "SE1",
+          "se2": "SE2",
+          "se3": "SE3",
+          "se4": "SE4",
+          "unknown": "Unknown"
+        }
+      },
+      "latest_invoice_cost": {
+        "name": "Latest invoice cost"
+      },
+      "installed_peak_power": {
+        "name": "Installed peak power"
+      },
+      "battery_soc": {
+        "name": "State of charge"
+      },
+      "battery_reserve": {
+        "name": "Reserve"
+      },
+      "battery_status": {
+        "name": "Status",
+        "state": {
+          "onboarding": "Onboarding",
+          "optimizing": "Optimizing",
+          "balancing": "Balancing",
+          "alert": "Alert",
+          "fully_charged": "Fully charged",
+          "peak_shaving": "Peak shaving",
+          "standby": "Standby",
+          "charging": "Charging",
+          "discharging": "Discharging",
+          "offline": "Offline",
+          "testing": "Testing",
+          "idle": "Idle",
+          "unknown": "Unknown"
+        }
+      },
+      "battery_charged_today": {
+        "name": "Charged today"
+      },
+      "battery_discharged_today": {
+        "name": "Discharged today"
+      },
+      "battery_forecast_action": {
+        "name": "Forecast action"
+      },
+      "ev_charging_status": {
+        "name": "Charging status",
+        "state": {
+          "unknown": "Unknown",
+          "no_connection": "No connection",
+          "not_plugged_in": "Not plugged in",
+          "fully_charged": "Fully charged",
+          "creating_plan": "Creating plan",
+          "charging": "Charging",
+          "smart_charging": "Smart charging",
+          "protective_charging": "Protective charging",
+          "adapting_to_plan": "Adapting to plan",
+          "stopping_charge": "Stopping charge",
+          "starting_charge": "Starting charge",
+          "scheduled": "Scheduled",
+          "charging_paused": "Charging paused",
+          "awaiting_spot_prices": "Awaiting spot prices",
+          "no_power": "No power",
+          "fault": "Fault"
+        }
+      },
+      "ev_battery_level": {
+        "name": "Battery level"
+      },
+      "ev_charge_limit": {
+        "name": "Charge limit"
+      },
+      "ev_range": {
+        "name": "Range"
+      },
+      "ev_total_energy": {
+        "name": "Total energy"
+      },
+      "ev_total_charging_time": {
+        "name": "Total charging time"
+      },
+      "ev_total_savings": {
+        "name": "Total savings"
+      },
+      "ev_smart_charging_status": {
+        "name": "Smart charging status",
+        "state": {
+          "unknown": "Unknown",
+          "active": "Active",
+          "inactive": "Inactive",
+          "overridden": "Overridden"
+        }
+      },
+      "ev_smart_charging_warning": {
+        "name": "Smart charging warning",
+        "state": {
+          "unknown": "Unknown",
+          "smart_charging_not_supported": "Smart charging not supported",
+          "smart_charging_not_enabled": "Smart charging not enabled",
+          "not_at_a_smart_charging_location": "Not at a smart charging location"
+        }
+      },
+      "ev_reliability_level": {
+        "name": "Reliability level",
+        "state": {
+          "poor": "Poor",
+          "reduced": "Reduced",
+          "good": "Good",
+          "unknown": "Unknown"
+        }
+      },
+      "ev_session_estimated_energy": {
+        "name": "Session estimated energy"
+      },
+      "ev_session_estimated_finish": {
+        "name": "Session estimated finish"
+      },
+      "ev_charger_status": {
+        "name": "Status",
+        "state": {
+          "unplugged": "Unplugged",
+          "idle": "Idle",
+          "charging": "Charging",
+          "fault": "Fault",
+          "unknown": "Unknown"
+        }
+      },
+      "ev_charger_charge_rate": {
+        "name": "Charge rate"
+      },
+      "ev_charger_charge_rate_limit": {
+        "name": "Charge rate limit"
+      },
+      "heat_pump_status": {
+        "name": "Status",
+        "state": {
+          "connected": "Connected",
+          "optimizing": "Optimizing",
+          "offline": "Offline",
+          "unknown": "Unknown"
+        }
+      },
+      "heat_pump_inside_temperature": {
+        "name": "Inside temperature"
+      },
+      "heat_pump_outside_temperature": {
+        "name": "Outside temperature"
+      },
+      "heat_pump_humidity": {
+        "name": "Humidity"
+      }
+    },
+    "binary_sensor": {
+      "battery_fault": {
+        "name": "Fault"
+      },
+      "battery_peak_shaving": {
+        "name": "Peak shaving"
+      },
+      "battery_energy_optimization": {
+        "name": "Energy optimization"
+      },
+      "battery_grid_services": {
+        "name": "Grid services"
+      },
+      "ev_smart_charging_active": {
+        "name": "Smart charging active"
+      },
+      "ev_connected": {
+        "name": "Connected"
+      },
+      "ev_connected_charger": {
+        "name": "Connected to charger"
+      },
+      "ev_intervention_required": {
+        "name": "Intervention required"
+      },
+      "ev_charger_plugged_in": {
+        "name": "Plugged in"
+      },
+      "ev_charger_charging": {
+        "name": "Charging"
+      },
+      "ev_charger_reachable": {
+        "name": "Reachable"
+      },
+      "ev_charger_intervention_required": {
+        "name": "Intervention required"
+      },
+      "heat_pump_connected": {
+        "name": "Connected"
+      }
+    },
+    "select": {
+      "battery_mode": {
+        "name": "Mode",
+        "state": {
+          "smart_mode": "Smart mode",
+          "self_consumption": "Self-consumption"
+        }
+      }
+    },
+    "switch": {
+      "ev_charging": {
+        "name": "Charging"
+      },
+      "ev_smart_charging": {
+        "name": "Smart charging"
+      },
+      "heat_pump_spot_price_control": {
+        "name": "Spot price control"
+      }
+    },
+    "number": {
+      "ev_protective_charge_limit": {
+        "name": "Protective charge limit"
+      },
+      "heat_pump_spot_price_factor": {
+        "name": "Spot price factor"
+      }
+    },
+    "time": {
+      "ev_smart_charging_deadline": {
+        "name": "Smart charging deadline"
+      }
+    },
+    "climate": {
+      "heat_pump_climate": {
+        "name": "Thermostat"
+      }
+    }
+  }
+}
