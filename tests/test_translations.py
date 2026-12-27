@@ -33,9 +33,9 @@ def _key_tree(data: Any) -> Any:
 def test_manifests_and_translations_valid_and_in_sync() -> None:
     manifest = json.loads((COMPONENT_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["domain"] == "sveasolar"
-    assert manifest["version"] == "1.0.0"
+    assert manifest["version"] == "1.0.1"
     assert manifest["iot_class"] == "cloud_push"
-    assert manifest["requirements"] == ["pysveasolar==1.0.0"]
+    assert manifest["requirements"] == ["pysveasolar==1.0.1"]
 
     strings = json.loads((COMPONENT_DIR / "strings.json").read_text(encoding="utf-8"))
     en = json.loads(

@@ -729,7 +729,7 @@ BATTERY_SENSORS: tuple[SveaSolarSensorEntityDescription[SveaSolarFastData], ...]
         translation_key="battery_charged_today",
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        state_class=SensorStateClass.TOTAL_INCREASING,
+        entity_registry_enabled_default=False,
         available_fn=_has_battery,
         value_fn=lambda data, bat_id: (
             charging.value
@@ -742,7 +742,7 @@ BATTERY_SENSORS: tuple[SveaSolarSensorEntityDescription[SveaSolarFastData], ...]
         translation_key="battery_discharged_today",
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        state_class=SensorStateClass.TOTAL_INCREASING,
+        entity_registry_enabled_default=False,
         available_fn=_has_battery,
         value_fn=lambda data, bat_id: (
             discharging.value

@@ -1,12 +1,12 @@
 [project]
 name = "homeassistant-sveasolar"
-version = "1.0.0"
+version = "1.0.1"
 description = "Home Assistant custom integration for Svea Solar."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13.2"
 dependencies = [
-    "pysveasolar>=1.0.0",
+    "pysveasolar>=1.0.1",
 ]
 
 [dependency-groups]

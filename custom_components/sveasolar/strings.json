@@ -154,10 +154,10 @@
         }
       },
       "battery_charged_today": {
-        "name": "Charged today"
+        "name": "Charged energy"
       },
       "battery_discharged_today": {
-        "name": "Discharged today"
+        "name": "Discharged energy"
       },
       "battery_forecast_action": {
         "name": "Forecast action"

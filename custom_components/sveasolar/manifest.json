@@ -8,6 +8,6 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/JohNan/homeassistant-sveasolar/issues",
   "loggers": ["pysveasolar"],
-  "requirements": ["pysveasolar==1.0.0"],
-  "version": "1.0.0"
+  "requirements": ["pysveasolar==1.0.1"],
+  "version": "1.0.1"
 }
