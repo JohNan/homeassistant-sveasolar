@@ -143,3 +143,9 @@ dmypy.json
 
 /config
 temp_credentials.py
+
+# Ruff
+.ruff_cache/
+
+# uv
+uv.lock
