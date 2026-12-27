@@ -14,8 +14,10 @@ from homeassistant.components.time import SERVICE_SET_VALUE as TIME_SET_VALUE
 from homeassistant.const import ATTR_ENTITY_ID, ATTR_TEMPERATURE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from pysveasolar import BatteryDetails
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.sveasolar import sensor as sensor_platform
 from custom_components.sveasolar.const import DOMAIN
 from custom_components.sveasolar.diagnostics import async_get_config_entry_diagnostics
 
@@ -217,3 +219,80 @@ async def test_diagnostics_redacts_secrets(
     assert "735999109123456789" not in raw
     assert result["entry"]["data"]["password"] == REDACTED
     assert result["entry"]["data"]["username"] == REDACTED
+
+
+async def test_battery_live_payload_and_disabled_energy_sensors(
+    hass: HomeAssistant, patch_api: MagicMock, mock_config_entry: MockConfigEntry
+) -> None:
+    patch_api.async_get_battery.return_value = BatteryDetails.from_dict(
+        {
+            "id": "bat_01J9X",
+            "name": "Homevolt",
+            "locationName": "Home",
+            "modes": {
+                "optOut": False,
+                "options": [
+                    {"id": "SelfConsumption", "active": False, "services": []},
+                    {
+                        "id": "SmartMode",
+                        "active": True,
+                        "services": [
+                            {
+                                "id": "EnergyOptimization",
+                                "name": "Energioptimering",
+                                "status": "Aktiverat",
+                            },
+                            {
+                                "id": "GridServices",
+                                "name": "Nättjänster (VPP)",
+                                "status": "Aktiverat",
+                            },
+                        ],
+                    },
+                ],
+            },
+            "todaysActivity": {
+                "charging": {"text": "Laddat", "value": 2670.97, "unit": "kWh"},
+                "discharging": {"text": "Urladdat", "value": 2528.6, "unit": "kWh"},
+            },
+            "charge": 0.042,
+            "reserve": 0.3,
+        }
+    )
+
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    eop = hass.states.get(
+        _entity_id_by_unique_id(
+            hass, "battery_bat_01J9X_battery_energy_optimization", "binary_sensor"
+        )
+    )
+    assert eop is not None and eop.state == "on"
+
+    grid_svc = hass.states.get(
+        _entity_id_by_unique_id(
+            hass, "battery_bat_01J9X_battery_grid_services", "binary_sensor"
+        )
+    )
+    assert grid_svc is not None and grid_svc.state == "on"
+
+    soc = hass.states.get(
+        _entity_id_by_unique_id(hass, "battery_bat_01J9X_battery_soc", "sensor")
+    )
+    assert soc is not None and float(soc.state) == 4.2
+
+    reserve = hass.states.get(
+        _entity_id_by_unique_id(hass, "battery_bat_01J9X_battery_reserve", "sensor")
+    )
+    assert reserve is not None and float(reserve.state) == 30.0
+
+    reg = er.async_get(hass)
+    for key in ("battery_charged_today", "battery_discharged_today"):
+        entry_id = _entity_id_by_unique_id(hass, f"battery_bat_01J9X_{key}", "sensor")
+        reg_entry = reg.async_get(entry_id)
+        assert reg_entry is not None
+        assert reg_entry.disabled_by == er.RegistryEntryDisabler.INTEGRATION
+
+        desc = next(d for d in sensor_platform.BATTERY_SENSORS if d.key == key)
+        assert desc.state_class is None

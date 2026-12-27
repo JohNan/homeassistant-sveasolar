@@ -154,10 +154,10 @@
         }
       },
       "battery_charged_today": {
-        "name": "Laddat idag"
+        "name": "Laddad energi"
       },
       "battery_discharged_today": {
-        "name": "Urladdat idag"
+        "name": "Urladdad energi"
       },
       "battery_forecast_action": {
         "name": "Prognosåtgärd"
